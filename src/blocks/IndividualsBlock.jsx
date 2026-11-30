@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import manImg from '../images/advisor.png';
+import manImg from '../images/advisor.jpg';
 
 const IndividualsBlock = () => {
   const navigate = useNavigate();
@@ -107,15 +107,20 @@ const IndividualsBlock = () => {
           animate="visible"
           className="w-full lg:w-[50%] flex justify-center shrink-0"
         >
-          <div className="relative w-full max-w-lg flex justify-center">
-            {/* Khối màu mềm phía sau để ảnh cutout không bị "lơ lửng" trên nền trắng */}
-            <div className="absolute top-6 right-0 w-[80%] h-[85%] bg-[#008899]/[0.06] rounded-[40%] blur-2xl"></div>
+          <div className="relative w-full max-w-lg">
+            {/* Quầng sáng teal mềm phía sau, đồng bộ tông màu thương hiệu */}
+            <div className="absolute -inset-4 bg-[#008899]/15 rounded-[2rem] blur-3xl pointer-events-none"></div>
 
-            <img
-              src={manImg}
-              alt="Datum AI Tax Advisor"
-              className="relative h-auto max-h-[450px] w-auto object-contain block drop-shadow-[0_25px_25px_rgba(0,0,0,0.15)]"
-            />
+            {/* Khung ảnh bo góc giống ảnh Dashboard bên dưới */}
+            <div className="group relative w-full aspect-[3/2] rounded-2xl overflow-hidden shadow-2xl border border-gray-100">
+              <img
+                src={manImg}
+                alt="Datum AI Tax Advisors"
+                className="w-full h-full object-cover block transition-transform duration-700 group-hover:scale-105"
+              />
+              {/* Lớp gradient nhẹ tạo chiều sâu */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-black/10 to-transparent pointer-events-none"></div>
+            </div>
           </div>
         </motion.div>
 
