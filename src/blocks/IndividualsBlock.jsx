@@ -109,7 +109,11 @@ const IndividualsBlock = () => {
         >
           <div className="relative w-full max-w-lg">
             {/* Quầng sáng teal mềm phía sau, đồng bộ tông màu thương hiệu */}
-            <div className="absolute -inset-4 bg-[#008899]/15 rounded-[2rem] blur-3xl pointer-events-none"></div>
+            {/* Dùng radial-gradient thay cho blur-3xl: filter blur lớn gây ô đen khi cuộn trên Safari iOS */}
+            <div
+              className="absolute -inset-8 pointer-events-none"
+              style={{ background: 'radial-gradient(closest-side, rgba(0,136,153,0.18), rgba(0,136,153,0) 100%)' }}
+            ></div>
 
             {/* Khung ảnh bo góc giống ảnh Dashboard bên dưới */}
             <div className="group relative w-full aspect-[3/2] rounded-2xl overflow-hidden shadow-2xl border border-gray-100">
